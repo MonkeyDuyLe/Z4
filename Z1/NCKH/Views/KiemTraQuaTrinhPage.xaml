@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:NCKH.Components"
+             x:Class="NCKH.Views.KiemTraQuaTrinhPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F0F4FF">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{OnIdiom Phone=0, Desktop=240}" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <components:SidebarView Grid.Column="0"
+                                Grid.ColumnSpan="{OnIdiom Phone=2, Desktop=1}"
+                                ActivePage="KiemTra"
+                                ZIndex="999"
+                                x:Name="SidebarControl"
+                                TranslationX="{OnIdiom Phone=-300, Desktop=0}"
+                                WidthRequest="{OnIdiom Phone=280, Desktop=-1}"
+                                HorizontalOptions="{OnIdiom Phone=Start, Desktop=Fill}" />
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="0">
+
+            <Grid Grid.Row="0" HeightRequest="{OnIdiom Phone=65, Desktop=80}">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#4F8EF7" Offset="0.0"/>
+                        <GradientStop Color="#818CF8" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <Grid Padding="{OnIdiom Phone='60,0,15,0', Desktop='24,0'}">
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Kiểm tra quy trình đơn"
+                               FontSize="{OnIdiom Phone=18, Desktop=20}"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Label Text="Theo dõi trạng thái các đơn nộp"
+                               FontSize="12"
+                               TextColor="#BFE0FF"/>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <HorizontalStackLayout IsVisible="{OnIdiom Phone=True, Desktop=True}"
+                                       VerticalOptions="Center"
+                                       Margin="15,0">
+                    <ImageButton Source="menu_icon.png"
+                                 Clicked="OnMenuClicked"
+                                 WidthRequest="30" HeightRequest="30"
+                                 BackgroundColor="Transparent"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <ScrollView Grid.Row="1" Padding="{OnIdiom Phone=15, Desktop=24}">
+                <VerticalStackLayout Spacing="16">
+
+                    <Border Padding="16" StrokeThickness="0.5" Stroke="#E8EDF5" BackgroundColor="White">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnExpandTapped" CommandParameter="Detail1"/>
+                                </VerticalStackLayout.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="Bài báo quốc tế Scopus Q1" FontSize="14" FontAttributes="Bold" TextColor="#334155"/>
+                                        <Label Text="Ngày nộp: 10/01/2025" FontSize="11" TextColor="#94A3B8"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1" Padding="8,4" BackgroundColor="#FEF3C7">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="Đang xét (50%)" FontSize="11" FontAttributes="Bold" TextColor="#D97706"/>
+                                    </Border>
+                                </Grid>
+                                <ProgressBar Progress="0.5" ProgressColor="#F59E0B" HeightRequest="6"/>
+                            </VerticalStackLayout>
+                            <Grid x:Name="Detail1" IsVisible="False" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="① Nháp" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Padding="8,12" BackgroundColor="#FEF3C7">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="② Đang xét" FontSize="11" TextColor="#D97706"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Fill="#D97706" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="③ Duyệt" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="3" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="④ Hoàn tất" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Padding="16" StrokeThickness="0.5" Stroke="#E8EDF5" BackgroundColor="White">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnExpandTapped" CommandParameter="Detail2"/>
+                                </VerticalStackLayout.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="Đề tài NCKH cấp Cơ sở 2024" FontSize="14" FontAttributes="Bold" TextColor="#334155"/>
+                                        <Label Text="Ngày nộp: 05/12/2024" FontSize="11" TextColor="#94A3B8"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1" Padding="8,4" BackgroundColor="#ECFDF5">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="Đã duyệt (75%)" FontSize="11" FontAttributes="Bold" TextColor="#059669"/>
+                                    </Border>
+                                </Grid>
+                                <ProgressBar Progress="0.75" ProgressColor="#10B981" HeightRequest="6"/>
+                            </VerticalStackLayout>
+                            <Grid x:Name="Detail2" IsVisible="False" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="① Nháp" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="② Đang xét" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="③ Duyệt" FontSize="11" TextColor="#059669"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Fill="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="3" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="④ Hoàn tất" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Padding="16" StrokeThickness="0.5" Stroke="#E8EDF5" BackgroundColor="White">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnExpandTapped" CommandParameter="Detail3"/>
+                                </VerticalStackLayout.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="Sách/Giáo trình Lập trình Mobile" FontSize="14" FontAttributes="Bold" TextColor="#334155"/>
+                                        <Label Text="Ngày nộp: 10/01/2026" FontSize="11" TextColor="#94A3B8"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1" Padding="8,4" BackgroundColor="#FEF3C7">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="Nháp (25%)" FontSize="11" FontAttributes="Bold" TextColor="#D97706"/>
+                                    </Border>
+                                </Grid>
+                                <ProgressBar Progress="0.25" ProgressColor="#F59E0B" HeightRequest="6"/>
+                            </VerticalStackLayout>
+                            <Grid x:Name="Detail3" IsVisible="False" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" Padding="8,12" BackgroundColor="#FEF3C7">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="① Nháp" FontSize="11" TextColor="#D97706"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Fill="#D97706" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="② Đang xét" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="③ Duyệt" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="3" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="④ Hoàn tất" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Padding="16" StrokeThickness="0.5" Stroke="#E8EDF5" BackgroundColor="White">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnExpandTapped" CommandParameter="Detail4"/>
+                                </VerticalStackLayout.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="Hội thảo Khoa học Quốc tế 2026" FontSize="14" FontAttributes="Bold" TextColor="#334155"/>
+                                        <Label Text="Ngày nộp: 15/03/2026" FontSize="11" TextColor="#94A3B8"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1" Padding="8,4" BackgroundColor="#ECFDF5">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="Hoàn tất (100%)" FontSize="11" FontAttributes="Bold" TextColor="#059669"/>
+                                    </Border>
+                                </Grid>
+                                <ProgressBar Progress="1.0" ProgressColor="#10B981" HeightRequest="6"/>
+                            </VerticalStackLayout>
+                            <Grid x:Name="Detail4" IsVisible="False" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="① Nháp" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="② Đang xét" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="③ Duyệt" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="3" Padding="8,12" BackgroundColor="#ECFDF5">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="④ Hoàn tất" FontSize="11" TextColor="#059669"/>
+                                        <Label Text="✓" FontSize="16" FontAttributes="Bold" TextColor="#059669" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Padding="16" StrokeThickness="0.5" Stroke="#E8EDF5" BackgroundColor="White">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnExpandTapped" CommandParameter="Detail5"/>
+                                </VerticalStackLayout.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="Đăng ký Bằng sáng chế GPHI" FontSize="14" FontAttributes="Bold" TextColor="#334155"/>
+                                        <Label Text="Ngày nộp: 20/04/2026" FontSize="11" TextColor="#94A3B8"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1" Padding="8,4" BackgroundColor="#F1F5F9">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="Mới tạo (10%)" FontSize="11" FontAttributes="Bold" TextColor="#64748B"/>
+                                    </Border>
+                                </Grid>
+                                <ProgressBar Progress="0.1" ProgressColor="#94A3B8" HeightRequest="6"/>
+                            </VerticalStackLayout>
+                            <Grid x:Name="Detail5" IsVisible="False" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" Padding="8,12" BackgroundColor="#F1F5F9">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="① Nháp" FontSize="11" TextColor="#64748B"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Fill="#64748B" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="② Đang xét" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="③ Duyệt" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="3" Padding="8,12" BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="④ Hoàn tất" FontSize="11" TextColor="#94A3B8"/>
+                                        <Ellipse WidthRequest="12" HeightRequest="12" Stroke="#CBD5E1" Fill="Transparent" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>
